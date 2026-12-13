@@ -12,5 +12,15 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['tests/**/*.test.js'],
     setupFiles: ['tests/setup.js'],
+    // `npm run test:coverage` (dev-inspector): LCOV en reports/unit/, subcarpeta propia porque
+    // Vitest limpia su directorio y dev-inspector guarda sus corridas en reports/.
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{js,svelte}', 'server/**/*.js'],
+      // Entradas de una línea (montaje y listen); su lógica está en App.svelte y app.js.
+      exclude: ['src/main.js', 'server/server.js'],
+      reporter: ['text-summary', 'lcov'],
+      reportsDirectory: 'reports/unit',
+    },
   },
 });

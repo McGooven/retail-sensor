@@ -1,0 +1,35 @@
+# Configuración de dev-inspector para la UI (proyecto = UI/).
+# dev-inspector inspect --project UI
+# Windows: npm/npx se invocan como .cmd (el inspector no usa shell implícito).
+schema_version = 1
+
+[policy]
+minimum_unit_line_coverage = 80
+fail_on_vulnerability = ["HIGH", "CRITICAL"]
+
+[[stages]]
+id = "unit"
+executable = "npm.cmd"
+args = ["run", "test:coverage"]
+version_args = ["--version"]
+timeout_seconds = 600
+
+[[stages]]
+id = "build"
+executable = "npm.cmd"
+args = ["run", "build"]
+timeout_seconds = 600
+depends_on = ["unit"]
+
+[reports]
+unit_coverage = "reports/unit/lcov.info"
+unit_coverage_format = "lcov"
+unit_source_roots = ["src", "server"]
+unit_exclusions = ["tests/**", "dist/**"]
+
+# Sonar no se declara aquí: se activa con --sonar-config sonar-project.properties
+# cuando hay un servidor SonarQube disponible.
+[trivy]
+config = "trivy.yaml"
+scanners = ["vuln", "secret", "misconfig"]
+timeout_seconds = 600
