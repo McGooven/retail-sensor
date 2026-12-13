@@ -1,14 +1,18 @@
 {
-    "rules": [
-        {
-            "name": "Temperature Check",
-            "batch_size":10,
-            "query": ""
-        },
-        {
-            "name": "Presence Check",
-            "batch_size":5,
-            "query": ""
-        }
-    ]
+  "rules": [
+    {
+      "id": "TEMP_ALTA_SOSTENIDA",
+      "enabled": true,
+      "description": "Temperatura > 8 °C por más de 30 min continuos",
+      "params": { "umbral": 8, "min_duracion_min": 30 },
+      "query_file": "rules/temp_alta_sostenida.sql"
+    },
+    {
+      "id": "SIN_REPORTE",
+      "enabled": true,
+      "description": "Más de 15 min entre dos lecturas consecutivas",
+      "params": { "max_gap_min": 15 },
+      "query_file": "rules/sin_reporte.sql"
+    }
+  ]
 }
