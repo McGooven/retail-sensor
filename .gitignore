@@ -19,3 +19,6 @@ playwright-report/
 
 # Recursos externos (CSV de lecturas)
 docs/resources/
+
+# Worktrees de agentes
+.claude/worktrees/
