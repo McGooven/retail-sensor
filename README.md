@@ -43,9 +43,12 @@ Otras opciones: `--config <config.json>` y `--db <archivo.db>`. `--input csv` es
 
 Códigos de salida: `0` OK, `2` error de configuración o reglas, `3` error de datos de entrada.
 
-## Ejecutable único (opcional)
+## Ejecutables únicos (opcional)
 
-El Analizer puede empaquetarse con wrappe en un `.exe` que no requiere Python ni uv: ver [analizer/packaging/README.md](analizer/packaging/README.md) (Windows y Linux vía WSL).
+Ambos módulos pueden empaquetarse con wrappe en un ejecutable por sistema operativo, sin instalar nada en el equipo destino:
+
+- Analizer (sin Python ni uv): [analizer/packaging/README.md](analizer/packaging/README.md) (Windows y Linux vía WSL).
+- UI (sin Node ni npm): [UI/packaging/README.md](UI/packaging/README.md) (Windows; Linux y macOS pendientes de probar).
 
 ## UI
 

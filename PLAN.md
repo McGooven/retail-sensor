@@ -219,6 +219,8 @@ EQ_02 | TEMP_ALTA_SOSTENIDA | 2026-12-11 14:20:00 | 40
 
 `wrappe` empaqueta un Python standalone + el entorno del proyecto en un ejecutable único por sistema operativo (Windows; Linux vía WSL). El flujo de referencia es siempre `uv run analizer`.
 
+La UI se empaqueta igual: el binario de Node + `server/` + `dist/` en `retail-ui` (Windows verificado; Linux y macOS pendientes de probar). Ver `UI/packaging/README.md`.
+
 ---
 
 ## 4. Base de datos — `db/schema.sql`

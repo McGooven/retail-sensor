@@ -5,6 +5,7 @@
 - [AGENTS.md](../AGENTS.md): guía para agentes (módulos, comandos, skills).
 - [NOTAS.md](../NOTAS.md): decisiones y notas del autor.
 - [Empaquetado con wrappe](../analizer/packaging/README.md): ejecutable único del Analizer (opcional).
+- [Empaquetado de la UI con wrappe](../UI/packaging/README.md): ejecutable único de la UI (opcional).
 
 ## Diagramas (archify, HTML standalone)
 
