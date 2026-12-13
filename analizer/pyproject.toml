@@ -9,7 +9,11 @@ dependencies = ["python-dotenv>=1.2"]
 analizer = "analizer.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=9.2", "ruff>=0.17"]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17",
+]
 
 [build-system]
 requires = ["uv_build>=0.12,<0.13"]
@@ -20,3 +24,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.coverage.run]
+source = ["analizer"]
+data_file = "reports/.coverage"

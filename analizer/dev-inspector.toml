@@ -1,0 +1,33 @@
+# Configuración de dev-inspector para el Analizer (proyecto = analizer/).
+# dev-inspector inspect --project analizer
+schema_version = 1
+
+[policy]
+minimum_unit_line_coverage = 80
+fail_on_vulnerability = ["HIGH", "CRITICAL"]
+
+[[stages]]
+id = "lint"
+executable = "uv"
+args = ["run", "ruff", "check"]
+version_args = ["--version"]
+timeout_seconds = 300
+
+[[stages]]
+id = "unit"
+executable = "uv"
+args = ["run", "pytest", "--cov", "--cov-report=xml:reports/unit.xml", "--cov-report=term"]
+timeout_seconds = 600
+
+[reports]
+unit_coverage = "reports/unit.xml"
+unit_coverage_format = "cobertura"
+unit_source_roots = ["src"]
+unit_exclusions = ["tests/**", "packaging/**"]
+
+# Sonar no se declara aquí: se activa con --sonar-config sonar-project.properties
+# cuando hay un servidor SonarQube disponible.
+[trivy]
+config = "trivy.yaml"
+scanners = ["vuln", "secret", "misconfig"]
+timeout_seconds = 600

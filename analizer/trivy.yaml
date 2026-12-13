@@ -1,0 +1,13 @@
+scan:
+  scanners: [vuln, secret, misconfig]
+  skip-dirs:
+    - node_modules
+    - .venv
+    - dist
+    - reports
+    - test-results
+    - .tmp
+    - .tools
+cache:
+  dir: ../.tools/trivy-cache
+severity: [UNKNOWN, LOW, MEDIUM, HIGH, CRITICAL]
