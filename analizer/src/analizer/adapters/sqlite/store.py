@@ -34,7 +34,10 @@ class SqliteStore:
         return cur.rowcount == 1
 
     def reset(self) -> None:
+        """Reproducción completa: vacía alarmas y lecturas. Si solo se vaciaran las alarmas,
+        reprocesar el mismo CSV sería todo duplicado y no se evaluaría ninguna regla."""
         self._con.execute("DELETE FROM alarmas")
+        self._con.execute("DELETE FROM lecturas")
         self._con.commit()
 
     def upsert(self, c: AlarmCandidate, tipo_alarma: str) -> str | None:
