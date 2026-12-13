@@ -8,7 +8,7 @@ Al primer arranque wrappe descomprime el contenido en el directorio local del us
 
 ## Windows
 
-Requisitos en la máquina de build: `uv` y `wrappe` (`cargo install wrappe`, versión probada 1.0.7).
+Requisitos en la máquina de build: `uv` y `wrappe` (`cargo install wrappe`, que requiere [Rust](https://rustup.rs/); versión probada 1.0.7).
 
 ```powershell
 powershell -File analizer/packaging/build-windows.ps1   # opcional: -PythonVersion 3.13
@@ -16,16 +16,18 @@ powershell -File analizer/packaging/build-windows.ps1   # opcional: -PythonVersi
 
 Salida: `analizer/dist/analizer.exe` (~18 MB; `dist/` está ignorado por git). El trabajo intermedio se hace en `%TEMP%\analizer-build` (ruta corta: el límite de 260 caracteres de Windows rompe la copia desde una ruta larga del repo) y se borra al terminar.
 
-## Linux (vía WSL)
+## Linux (o WSL) y macOS
 
-Los mismos pasos, dentro de la distribución WSL (o en cualquier Linux), con `uv` y `wrappe` instalados allí:
+Los mismos pasos, dentro de la distribución WSL, en cualquier Linux o en macOS, con `uv`, Rust y `wrappe` instalados allí:
 
 ```bash
 cargo install wrappe
 bash analizer/packaging/build-linux.sh   # opcional: argumento con la versión de Python
 ```
 
-Salida: `analizer/dist/analizer`. El script `build-linux.sh` es el equivalente de `build-windows.ps1`; solo se verificó el de Windows (la WSL de desarrollo no tenía `uv` ni `cargo`).
+Salida: `analizer/dist/analizer`. El script `build-linux.sh` es el equivalente de `build-windows.ps1`; solo se verificó el de Windows (la WSL de desarrollo no tenía `uv` ni `cargo`). En macOS debería funcionar igual (el Python de uv usa el mismo esquema `bin/python3`), pero está pendiente de probar; un binario sin firmar puede requerir `xattr -d com.apple.quarantine analizer` al copiarlo a otro equipo.
+
+Si se clona en Windows y se compila desde WSL sobre esa misma copia, `.gitattributes` mantiene los `.sh` con finales LF para que bash pueda ejecutarlos.
 
 ## Uso y verificación
 

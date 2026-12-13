@@ -8,7 +8,7 @@ wrappe no compila de forma cruzada: cada sistema operativo se construye en sí m
 
 ## Windows
 
-Requisitos en la máquina de build: Node ≥ 22.13 (por `node:sqlite`), dependencias de `UI/` instaladas (`npm ci`) y `wrappe` (`cargo install wrappe`, versión probada 1.0.7).
+Requisitos en la máquina de build: Node ≥ 22.13 (por `node:sqlite`), dependencias de `UI/` instaladas (`npm ci`) y `wrappe` (`cargo install wrappe`, que requiere [Rust](https://rustup.rs/); versión probada 1.0.7).
 
 ```powershell
 powershell -File UI/packaging/build-windows.ps1
@@ -18,10 +18,11 @@ Salida: `UI/release/retail-ui.exe` (~29 MB; `release/` está ignorado por git). 
 
 ## Linux (o WSL) y macOS
 
-Los mismos pasos, con Node, npm y wrappe instalados en ese sistema:
+Los mismos pasos, con Node, npm, Rust y wrappe instalados en ese sistema (y `npm ci` en `UI/` hecho allí: las dependencias de Windows no sirven en Linux/macOS):
 
 ```bash
 cargo install wrappe
+(cd UI && npm ci)
 bash UI/packaging/build-unix.sh
 ```
 

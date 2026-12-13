@@ -11,6 +11,7 @@ Agregar una regla nueva no requiere modificar código: es configuración (ver m�
 
 - Python 3.13 y [uv](https://docs.astral.sh/uv/).
 - Node.js 22.13 o superior (por `node:sqlite`) o 24 LTS.
+- Solo para generar los ejecutables (opcional): [Rust](https://rustup.rs/) para instalar `wrappe` con `cargo install wrappe`.
 
 ## Instalación
 
@@ -45,10 +46,34 @@ Códigos de salida: `0` OK, `2` error de configuración o reglas, `3` error de d
 
 ## Ejecutables únicos (opcional)
 
-Ambos módulos pueden empaquetarse con wrappe en un ejecutable por sistema operativo, sin instalar nada en el equipo destino:
+Ambos módulos pueden empaquetarse con wrappe en un ejecutable por sistema operativo, sin instalar nada en el equipo destino (ni Python, ni uv, ni Node). wrappe no compila de forma cruzada: el binario de cada sistema se genera en ese sistema. Windows está verificado; Linux (o WSL) y macOS quedan pendientes de probar.
 
-- Analizer (sin Python ni uv): [analizer/packaging/README.md](analizer/packaging/README.md) (Windows y Linux vía WSL).
-- UI (sin Node ni npm): [UI/packaging/README.md](UI/packaging/README.md) (Windows; Linux y macOS pendientes de probar).
+Desde un clon limpio, en la raíz del repo:
+
+```bash
+# 1. Requisitos: uv, Node >= 22.13 y Rust (https://rustup.rs/). Luego wrappe:
+cargo install wrappe
+
+# 2. Dependencias de la UI (el script de la UI corre `npm run build`)
+cd UI && npm ci && cd ..
+
+# 3a. Windows (PowerShell)
+powershell -File analizer/packaging/build-windows.ps1   # -> analizer/dist/analizer.exe
+powershell -File UI/packaging/build-windows.ps1         # -> UI/release/retail-ui.exe
+
+# 3b. Linux, WSL o macOS
+bash analizer/packaging/build-linux.sh                  # -> analizer/dist/analizer
+bash UI/packaging/build-unix.sh                         # -> UI/release/retail-ui
+```
+
+Para usarlos basta con copiar los dos binarios al equipo destino:
+
+```bash
+analizer --input csv --path lecturas.csv --db alarmas.db
+retail-ui --db alarmas.db --port 3000                   # http://localhost:3000
+```
+
+Detalles y verificación de cada uno: [analizer/packaging/README.md](analizer/packaging/README.md) y [UI/packaging/README.md](UI/packaging/README.md).
 
 ## UI
 
