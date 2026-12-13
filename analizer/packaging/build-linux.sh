@@ -28,6 +28,6 @@ cp "$REPO/db/schema.sql" "$STAGE/db/schema.sql"
 cp -r "$ANALIZER/resources" "$STAGE/analizer/resources"
 
 # 4. Empaquetado.
-wrappe "$STAGE" python/bin/python3 "$DIST/analizer" --unpack-target local --versioning replace \
+wrappe "$STAGE" python/bin/python3 "$DIST/analizer" --unpack-target local --unpack-directory analizer --versioning replace \
   --show-information none -- -c "import sys; from analizer.cli import main; sys.exit(main())"
 echo "OK: $DIST/analizer ($(du -h "$DIST/analizer" | cut -f1))"

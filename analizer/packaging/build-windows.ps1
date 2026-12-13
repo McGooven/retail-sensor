@@ -43,7 +43,7 @@ Copy-Item -Recurse (Join-Path $analizer "resources") (Join-Path $stage "analizer
 
 # 4. Empaquetado: la entrada ejecuta analizer.cli.main; los argumentos del usuario se agregan al final.
 $out = Join-Path $dist "analizer.exe"
-wrappe $stage "python\python.exe" $out --unpack-target local --versioning replace `
+wrappe $stage "python\python.exe" $out --unpack-target local --unpack-directory analizer --versioning replace `
   --console always --show-information none -- "-c" "import sys; from analizer.cli import main; sys.exit(main())"
 if ($LASTEXITCODE) { throw "wrappe falló" }
 

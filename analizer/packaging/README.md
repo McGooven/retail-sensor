@@ -4,7 +4,7 @@
 
 El ejecutable corre `analizer.cli.main`; los argumentos del usuario se pasan tal cual. Contiene `db/schema.sql` y `analizer/resources/` (config y reglas), que `paths.py` localiza buscando `db/schema.sql` hacia arriba desde el paquete instalado, así que no hizo falta cambiar `src/`.
 
-Al primer arranque wrappe descomprime el contenido en el directorio local del usuario (`--unpack-target local`) y lo reutiliza después (el primer arranque es algo más lento). Con `--versioning replace` una nueva versión reemplaza a la anterior.
+Al primer arranque wrappe descomprime el contenido en el directorio local del usuario (`--unpack-target local`, carpeta `analizer` vía `--unpack-directory`: sin ese flag se infiere del staging y chocaría con el ejecutable de la UI) y lo reutiliza después (el primer arranque es algo más lento). Con `--versioning replace` una nueva versión reemplaza a la anterior.
 
 ## Windows
 
