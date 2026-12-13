@@ -1,0 +1,3 @@
+timestamp,equipo_id,temperatura_c,estado
+2026-12-11 10:00:00,EQ_01,4.0,on
+2026-12-11 10:05:00,EQ_01,abc,on
