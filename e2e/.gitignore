@@ -1,0 +1,4 @@
+# Salidas de la ejecución (dev-inspector calcula la huella con los .gitignore del módulo)
+.tmp/
+test-results/
+playwright-report/

@@ -1,0 +1,24 @@
+# Configuración de dev-inspector para los E2E (proyecto = e2e/).
+# Requiere UI/node_modules instalado, uv y Chromium de Playwright; usa INPUT_PATH del .env raíz.
+# dev-inspector inspect --project e2e
+# Windows: npm/npx se invocan como .cmd (el inspector no usa shell implícito).
+schema_version = 1
+
+[policy]
+expected_e2e_scenarios = 2
+fail_on_vulnerability = ["HIGH", "CRITICAL"]
+
+[[stages]]
+id = "e2e"
+executable = "npx.cmd"
+args = ["playwright", "test"]
+version_args = ["playwright", "--version"]
+timeout_seconds = 900
+
+[reports]
+e2e = "reports/e2e.xml"
+
+[trivy]
+config = "trivy.yaml"
+scanners = ["vuln", "secret", "misconfig"]
+timeout_seconds = 600

@@ -71,6 +71,28 @@ E2E con Playwright (video narrado en `docs/evidencias/`; requiere `INPUT_PATH` c
 cd e2e && npm install && npx playwright install chromium && npx playwright test
 ```
 
+### Inspección con dev-inspector (CI interno)
+
+dev-inspector es una herramienta externa al repo. Cada módulo trae su `dev-inspector.toml`, su `trivy.yaml` y su `sonar-project.properties`:
+
+| Proyecto | Etapas | Política |
+|---|---|---|
+| `analizer` | ruff, pytest con cobertura (Cobertura XML) | cobertura de líneas ≥ 80 %, sin vulnerabilidades HIGH/CRITICAL |
+| `UI` | vitest con cobertura (LCOV), build | cobertura de líneas ≥ 80 %, sin vulnerabilidades HIGH/CRITICAL |
+| `e2e` | Playwright (JUnit) | exactamente 2 escenarios, sin vulnerabilidades HIGH/CRITICAL |
+
+```bash
+dev-inspector inspect --project analizer
+dev-inspector inspect --project UI
+dev-inspector inspect --project e2e
+```
+
+- `trivy` debe estar en el PATH (o declarar `executable` en `[trivy]`). Su caché queda en `.tools/` en la raíz del repo.
+- Los reportes quedan en `<módulo>/reports/` (ignorado). Agrega `--headless` para la salida sin TUI.
+- Sonar no corre por defecto. Con un SonarQube disponible, agrega `--sonar-config sonar-project.properties` y exporta `SONAR_HOST_URL` y `SONAR_TOKEN`.
+- En Windows, los `dev-inspector.toml` de UI y e2e invocan `npm.cmd`/`npx.cmd`, porque el inspector no usa una shell implícita.
+- Trivy no analiza las dependencias de desarrollo de `uv.lock` (solo admite dev-deps de npm, yarn y gradle).
+
 ## Agregar una regla
 
 1. Crear `analizer/resources/rules/<id>.sql`: una sola sentencia `SELECT`/`WITH` con los parámetros `:equipo_id`, `:ts` y los de la regla; columnas `equipo_id, inicio, fin, duracion_min` (y opcional `en_curso`).

@@ -7,7 +7,8 @@ export default defineConfig({
   testDir: './tests',
   outputDir: './test-results',
   workers: 1,
-  reporter: [['list']],
+  // JUnit para dev-inspector (cuenta los escenarios E2E).
+  reporter: [['list'], ['junit', { outputFile: 'reports/e2e.xml' }]],
   globalSetup: './global-setup.js',
   use: {
     baseURL: `http://127.0.0.1:${PUERTO}`,

@@ -22,3 +22,7 @@ docs/resources/
 
 # Worktrees de agentes
 .claude/worktrees/
+
+# dev-inspector: reportes por módulo y caché de escáneres
+reports/
+.tools/
