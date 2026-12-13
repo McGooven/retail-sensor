@@ -4,6 +4,7 @@
 - [PLAN.md](../PLAN.md): diseño y tareas (fuente de verdad).
 - [AGENTS.md](../AGENTS.md): guía para agentes (módulos, comandos, skills).
 - [NOTAS.md](../NOTAS.md): decisiones y notas del autor.
+- [Empaquetado con wrappe](../analizer/packaging/README.md): ejecutable único del Analizer (opcional).
 
 ## Diagramas (archify, HTML standalone)
 
