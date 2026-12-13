@@ -1,0 +1,89 @@
+# retail-sensor
+
+Monitoreo de equipos de refrigeración. Dos aplicaciones en un monorepo comparten una base SQLite:
+
+- **Analizer** (Python, CLI): ingiere lecturas (`timestamp, equipo_id, temperatura_c, estado`), evalúa reglas de alarma definidas como configuración y registra las alarmas.
+- **UI** (Svelte + servidor Node): dashboard con el último estado de cada equipo, el gráfico de temperatura de las últimas 2 horas y la lista de alarmas.
+
+Agregar una regla nueva no requiere modificar código: es configuración (ver más abajo).
+
+## Requisitos
+
+- Python 3.13 y [uv](https://docs.astral.sh/uv/).
+- Node.js 22.13 o superior (por `node:sqlite`) o 24 LTS.
+
+## Instalación
+
+```bash
+cd analizer && uv sync        # dependencias del Analizer
+cd ../UI && npm install       # dependencias de la UI
+```
+
+Copiar `.env.example` a `.env` y ajustar los valores (las rutas relativas son respecto de la raíz del repo):
+
+| Variable | Uso |
+|---|---|
+| `DB_PATH` | archivo SQLite compartido |
+| `INPUT_PATH` | CSV de lecturas (recurso externo, no versionado) |
+| `PORT` | puerto de la UI (por defecto 3000) |
+
+## Analizer
+
+Desde `analizer/`:
+
+```bash
+uv run analizer --input csv --path <lecturas.csv>   # --path e --db toman INPUT_PATH / DB_PATH por defecto
+uv run analizer --input csv --verbose               # imprime cada alarma nueva o actualizada al ocurrir
+uv run analizer --input csv --out alarmas.txt       # además escribe el estado final en un archivo
+uv run analizer --check-rules                       # solo valida las reglas
+uv run analizer --input stream                      # no implementado: error explicativo
+```
+
+Otras opciones: `--config <config.json>` y `--db <archivo.db>`. `--input csv` es una reproducción completa: al iniciar vacía `alarmas`. Al terminar imprime las alarmas ordenadas por `inicio`.
+
+Códigos de salida: `0` OK, `2` error de configuración o reglas, `3` error de datos de entrada.
+
+## UI
+
+Desde `UI/`:
+
+```bash
+npm run build && npm start   # aplicación completa en http://localhost:$PORT
+npm run dev                  # Vite con proxy /api al servidor (arrancarlo antes con npm start)
+```
+
+Endpoints: `GET /api/equipos`, `GET /api/equipos/:id/lecturas?horas=2`, `GET /api/alarmas`. El dashboard se refresca cada 10 s, por lo que se pueden ver las alarmas mientras el Analizer procesa (SQLite en modo WAL).
+
+## Tests
+
+```bash
+node scripts/check.mjs            # ruff + pytest en analizer/ y vitest en UI/
+node scripts/check.mjs --changed  # solo los módulos con cambios
+```
+
+E2E con Playwright (video narrado en `docs/evidencias/`; requiere `INPUT_PATH` con el CSV real):
+
+```bash
+cd e2e && npm install && npx playwright install chromium && npx playwright test
+```
+
+## Agregar una regla
+
+1. Crear `analizer/resources/rules/<id>.sql`: una sola sentencia `SELECT`/`WITH` con los parámetros `:equipo_id`, `:ts` y los de la regla; columnas `equipo_id, inicio, fin, duracion_min` (y opcional `en_curso`).
+2. Agregar la entrada (`id`, `enabled`, `description`, `params`, `query_file`) a `analizer/resources/config.json`.
+3. Validar con `uv run analizer --check-rules` y probar con `node scripts/check.mjs`.
+
+No se toca `analizer/src/`. Con Claude Code, la skill `add-rule` automatiza el proceso (incluido un test de límite).
+
+## Estructura
+
+```
+analizer/   Analizer (uv): domain, application (puertos), adapters, resources/ (reglas)
+UI/         dashboard Svelte + server/ (node:http + node:sqlite)
+db/         schema.sql, contrato compartido
+e2e/        Playwright con video narrado
+scripts/    check.mjs
+docs/       índice, diagramas (archify) y evidencias
+```
+
+Más detalle en [docs/README.md](docs/README.md), [PLAN.md](PLAN.md) y [NOTAS.md](NOTAS.md).
