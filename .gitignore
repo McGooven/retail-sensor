@@ -1,3 +1,21 @@
-docs/resources
-
+# Secretos y entorno
 .env
+
+# Datos locales
+data/
+
+# Dependencias y artefactos de build
+node_modules/
+.venv/
+dist/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# E2E
+e2e/.tmp/
+test-results/
+playwright-report/
+
+# Recursos externos (CSV de lecturas)
+docs/resources/
