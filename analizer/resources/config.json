@@ -1,0 +1,14 @@
+{
+    "rules": [
+        {
+            "name": "Temperature Check",
+            "batch_size":10,
+            "query": ""
+        },
+        {
+            "name": "Presence Check",
+            "batch_size":5,
+            "query": ""
+        }
+    ]
+}
